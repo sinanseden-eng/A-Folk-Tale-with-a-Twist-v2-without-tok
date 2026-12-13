@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Folk Tale with a Twist — English Creative Writing Lesson</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'mystic-dark': '#1a1025',
+                        'mystic-purple': '#2d1b4e',
+                        'royal-gold': '#d4af37',
+                        'parchment': '#fdfbf7',
+                        'ink': '#2c3e50',
+                        'forest': '#2d4e3e'
+                    },
+                    fontFamily: {
+                        'fantasy': ['Cinzel', 'serif'],
+                        'body': ['Inter', 'sans-serif'],
+                        'narrative': ['Playfair Display', 'serif']
+                    },
+                    boxShadow: {
+                        'glow': '0 0 18px rgba(212, 175, 55, 0.35)',
+                        'paper': '5px 5px 15px rgba(0,0,0,0.18)'
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            background-color: #1a1025;
+            background-image: radial-gradient(circle at 50% 20%, #2d1b4e 0%, #1a1025 100%);
+        }
+        .parchment-texture {
+            background-color: #fdfbf7;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23d4af37' fill-opacity='0.05' fill-rule='evenodd'%3E%3Cpath d='M0 38.59l2.83-2.83 1.41 1.41L1.41 40H0v-1.41zM0 1.4l2.83 2.83 1.41-1.41L1.41 0H0v1.41zM38.59 40l-2.83-2.83 1.41-1.41L40 38.59V40h-1.41zM40 1.41l-2.83 2.83-1.41-1.41L38.59 0H40v1.41zM20 18.6l2.83-2.83 1.41 1.41L21.41 20l2.83 2.83-1.41 1.41L20 21.41l-2.83 2.83-1.41-1.41L18.59 20l-2.83-2.83 1.41-1.41L20 18.59z'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        .decorative-border {
+            border: 2px solid #d4af37;
+            position: relative;
+        }
+        .decorative-border::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            right: 4px;
+            bottom: 4px;
+            border: 1px solid #d4af37;
+            pointer-events: none;
+        }
+        .selected-correct {
+            border-color: #10b981 !important;
+            background-color: #ecfdf5 !important;
+        }
+        .selected-wrong {
+            border-color: #ef4444 !important;
+            background-color: #fef2f2 !important;
+        }
+        .tense-token {
+            transition: opacity 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+            border-radius: 3px;
+            padding: 0 3px;
+        }
+        .tense-dimmed {
+            opacity: 0.3;
+        }
+        .tense-highlighted {
+            background-color: rgba(255, 255, 255, 0.14);
+        }
+        .tab-btn-active {
+            background-color: #2d1b4e;
+            color: #fdfbf7;
+            border-color: #d4af37;
+        }
+        @media print {
+            .print\:hidden { display: none !important; }
+            body { background: white !important; padding: 0 !important; }
+            .max-w-6xl { box-shadow: none !important; max-width: 100% !important; width: 100% !important; }
+            #quiz-modal { display: none !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen p-3 sm:p-6 md:p-8 flex items-start justify-center font-body text-gray-800">
+
+    <!-- Main Container -->
+    <div class="max-w-6xl w-full parchment-texture rounded-2xl shadow-2xl overflow-hidden relative">
+
+        <!-- Header Section -->
+        <header class="bg-mystic-purple text-parchment px-6 py-8 md:p-10 text-center relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10 pointer-events-none">
+                <svg class="w-40 h-40 absolute -left-6 -top-6 transform rotate-12" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
+                <svg class="w-40 h-40 absolute -right-6 -bottom-6" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path stroke-linecap="round" stroke-linejoin="round" d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </div>
+
+            <div class="relative z-10 max-w-3xl mx-auto">
+                <span class="inline-block px-3 py-1 rounded-full bg-white/10 border border-royal-gold/40 text-royal-gold tracking-[0.22em] text-xs uppercase font-bold mb-3">
+                    English Creative Writing Lesson
+                </span>
+                <h1 class="text-3xl sm:text-5xl md:text-6xl font-fantasy text-white mb-3 leading-tight" style="text-shadow: 2px 2px 6px rgba(0,0,0,0.45);">
+                    A Folk Tale with a Twist
+                </h1>
+                <p class="text-base sm:text-xl font-narrative italic text-royal-gold mb-5">
+                    "There are two sides to every story..."
+                </p>
+
+                <!-- Quick Lesson Navigation -->
+                <nav class="flex flex-wrap items-center justify-center gap-2 print:hidden" aria-label="Lesson sections">
+                    <a href="#mission" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-royal-gold hover:text-mystic-purple text-xs font-semibold tracking-wide transition-colors">
+                        <svg class="w-3.5 h-3.5 inline-block mr-1 -mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg> Mission & Craft
+                    </a>
+                    <a href="#model-text" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-royal-gold hover:text-mystic-purple text-xs font-semibold tracking-wide transition-colors">
+                        <svg class="w-3.5 h-3.5 inline-block mr-1 -mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Model Text
+                    </a>
+                    <a href="#grammar-toolkit" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-royal-gold hover:text-mystic-purple text-xs font-semibold tracking-wide transition-colors">
+                        <svg class="w-3.5 h-3.5 inline-block mr-1 -mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg> Narrative Tenses
+                    </a>
+                    <a href="#story-studio" class="px-3 py-1.5 rounded-full bg-royal-gold text-mystic-purple hover:bg-yellow-400 text-xs font-bold tracking-wide transition-colors">
+                        <svg class="w-3.5 h-3.5 inline-block mr-1 -mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l7-7 3 3-7 7-3-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg> Story Studio
+                    </a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Lesson Grid -->
+        <main class="p-5 sm:p-8 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+            <!-- Left Column: Mission, Literary Craft, Steps & Model Text (7 cols) -->
+            <div class="lg:col-span-7 space-y-8">
+
+                <!-- The Writing Mission -->
+                <section id="mission">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-mystic-purple text-royal-gold flex items-center justify-center text-lg shrink-0 shadow">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                        </div>
+                        <h2 class="text-2xl font-fantasy text-mystic-purple border-b-2 border-royal-gold pb-1 w-full">
+                            The Writing Mission
+                        </h2>
+                    </div>
+                    <p class="text-ink text-base sm:text-lg leading-relaxed">
+                        Every classic folk tale has a hero everyone cheers for—and a villain everyone blames. Your challenge is to choose a well-known folk tale and <strong>retell a key scene from the villain's or an overlooked character's point of view</strong>, using vivid <strong>narrative tenses</strong> and <strong>story connectors</strong> to make the reader see the tale in a brand-new light.
+                    </p>
+                    <div class="mt-4 grid grid-cols-3 gap-3 text-center">
+                        <div class="bg-white rounded-lg p-3 border border-amber-200/80 shadow-sm">
+                            <div class="text-xs uppercase tracking-wider text-gray-500 font-semibold">Length</div>
+                            <div class="text-sm sm:text-base font-bold text-mystic-purple mt-0.5">150–200 Words</div>
+                        </div>
+                        <div class="bg-white rounded-lg p-3 border border-amber-200/80 shadow-sm">
+                            <div class="text-xs uppercase tracking-wider text-gray-500 font-semibold">Perspective</div>
+                            <div class="text-sm sm:text-base font-bold text-mystic-purple mt-0.5">1st Person ("I")</div>
+                        </div>
+                        <div class="bg-white rounded-lg p-3 border border-amber-200/80 shadow-sm">
+                            <div class="text-xs uppercase tracking-wider text-gray-500 font-semibold">Language Focus</div>
+                            <div class="text-sm sm:text-base font-bold text-mystic-purple mt-0.5">3 Past Tenses</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Storyteller's Craft: Shifting Perspective -->
+                <section class="bg-purple-50/70 p-6 rounded-xl border border-purple-200/80 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 pointer-events-none">
+                        <svg class="w-16 h-16 text-mystic-purple" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path stroke-linecap="round" stroke-linejoin="round" d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                    </div>
+                    <h3 class="font-fantasy text-xl text-mystic-purple mb-2 border-b border-purple-200 pb-2">
+                        <svg class="w-5 h-5 inline-block mr-1.5 -mt-0.5 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 4V2m0 14v-2M8 9h2m10 0h2m-4.2-3.8L19 4m-7.8 7.8L3 20l1 1 8.2-8.2m5.6-1.6L19 14"/></svg>Storyteller's Craft: How to Build a Twist
+                    </h3>
+                    <p class="text-ink text-sm mb-4">
+                        Great twisted tales don't just reverse good and evil—they change what the reader notices. Choose one of these narrative angles for your rewrite:
+                    </p>
+
+                    <div class="space-y-3">
+                        <!-- Technique 1 -->
+                        <div class="bg-white p-3.5 rounded-lg border-l-4 border-royal-gold shadow-sm">
+                            <h4 class="font-bold text-mystic-purple text-sm">1. The Misunderstood Motive</h4>
+                            <p class="text-xs text-gray-600 mt-1">Show that the "villain" had a relatable, everyday reason—hunger, loneliness, fear, or protecting something precious.</p>
+                            <p class="text-xs text-purple-900 mt-1.5 font-narrative italic">"I didn't want to ruin the pigs' houses—I was sneezing from a terrible winter cold and just needed a cup of sugar!"</p>
+                        </div>
+
+                        <!-- Technique 2 -->
+                        <div class="bg-white p-3.5 rounded-lg border-l-4 border-royal-gold shadow-sm">
+                            <h4 class="font-bold text-mystic-purple text-sm">2. The Hidden Backstory</h4>
+                            <p class="text-xs text-gray-600 mt-1">Reveal what <em>had happened</em> before the famous scene began. Use the <strong>Past Perfect</strong> to unlock a secret past.</p>
+                            <p class="text-xs text-purple-900 mt-1.5 font-narrative italic">"Long before Jack climbed the beanstalk, his family had taken the golden harp from my father's castle."</p>
+                        </div>
+
+                        <!-- Technique 3 -->
+                        <div class="bg-white p-3.5 rounded-lg border-l-4 border-royal-gold shadow-sm">
+                            <h4 class="font-bold text-mystic-purple text-sm">3. The Unnoticed Witness</h4>
+                            <p class="text-xs text-gray-600 mt-1">Tell the story through a minor character or even an object—like the Magic Mirror, a castle guard, or one of the forest animals.</p>
+                            <p class="text-xs text-purple-900 mt-1.5 font-narrative italic">"While the bears were walking in the woods, I watched from the oak tree as a noisy girl broke their smallest chair."</p>
+                        </div>
+                    </div>
+
+                    <!-- INTERACTIVE QUIZ TRIGGER -->
+                    <div class="mt-6 bg-gradient-to-r from-mystic-purple to-indigo-950 rounded-xl shadow-lg p-1 overflow-hidden print:hidden">
+                        <div class="bg-mystic-purple/60 backdrop-blur-sm p-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-white">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-royal-gold rounded-full flex items-center justify-center text-mystic-purple text-xl shrink-0 shadow-glow">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-royal-gold font-fantasy text-base">Interactive Grammar Workshop</h4>
+                                    <p class="text-xs text-gray-200">Test your narrative tenses & connectors across 6 twisted folk tales.</p>
+                                </div>
+                            </div>
+                            <button type="button" id="open-quiz-btn" class="bg-royal-gold hover:bg-yellow-400 text-mystic-purple font-bold py-2.5 px-6 rounded-full shadow-lg transform transition hover:scale-105 uppercase text-xs tracking-wider cursor-pointer shrink-0">
+                                Start Challenge
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Step by Step Writing Process -->
+                <section class="bg-white p-6 rounded-xl shadow-md border-l-4 border-mystic-purple">
+                    <h3 class="font-fantasy font-bold text-xl text-mystic-purple mb-4">Your 4 Writing Steps</h3>
+                    <ol class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <span class="bg-mystic-purple text-royal-gold font-bold w-6 h-6 rounded-full flex items-center justify-center text-xs shrink-0 mt-0.5">1</span>
+                            <span class="text-ink text-sm sm:text-base"><strong>Choose Your Tale & Narrator:</strong> Pick a famous folk tale and decide whose side of the story you will tell in the first person ("I").</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="bg-mystic-purple text-royal-gold font-bold w-6 h-6 rounded-full flex items-center justify-center text-xs shrink-0 mt-0.5">2</span>
+                            <span class="text-ink text-sm sm:text-base"><strong>Map the Timeline:</strong> Note one backstory event (<em>Past Perfect</em>), the scene atmosphere (<em>Past Continuous</em>), and the main turning point (<em>Past Simple</em>).</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="bg-mystic-purple text-royal-gold font-bold w-6 h-6 rounded-full flex items-center justify-center text-xs shrink-0 mt-0.5">3</span>
+                            <span class="text-ink text-sm sm:text-base"><strong>Draft Your Twist (150–200 words):</strong> Write with a clear voice and weave in at least 3 connectors to guide your reader smoothly.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="bg-mystic-purple text-royal-gold font-bold w-6 h-6 rounded-full flex items-center justify-center text-xs shrink-0 mt-0.5">4</span>
+                            <span class="text-ink text-sm sm:text-base"><strong>Edit & Polish:</strong> Check that your verbs stay in the past tenses and your twist makes the reader rethink the original story.</span>
+                        </li>
+                    </ol>
+                </section>
+
+                <!-- Interactive Annotated Model Text -->
+                <section id="model-text" class="relative pt-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="bg-royal-gold text-mystic-purple px-4 py-1 font-bold text-sm shadow-sm rounded-md inline-flex items-center gap-2">
+                            <svg class="w-4 h-4 inline-block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path stroke-linecap="round" stroke-linejoin="round" d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Model Text: The Chief's Side of the Story
+                        </div>
+                        <!-- Tense Filter Controls -->
+                        <div class="flex flex-wrap gap-1.5 print:hidden" role="group" aria-label="Highlight narrative tenses">
+                            <button type="button" data-tense-filter="all" class="tense-filter-btn px-2.5 py-1 rounded-full text-xs font-bold bg-mystic-purple text-white border border-royal-gold cursor-pointer">
+                                All Tenses
+                            </button>
+                            <button type="button" data-tense-filter="past-simple" class="tense-filter-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-pink-100 text-pink-800 border border-pink-300 hover:bg-pink-200 cursor-pointer">
+                                Past Simple
+                            </button>
+                            <button type="button" data-tense-filter="past-continuous" class="tense-filter-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-cyan-100 text-cyan-800 border border-cyan-300 hover:bg-cyan-200 cursor-pointer">
+                                Past Continuous
+                            </button>
+                            <button type="button" data-tense-filter="past-perfect" class="tense-filter-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-300 hover:bg-amber-200 cursor-pointer">
+                                Past Perfect
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-mystic-purple text-parchment p-6 sm:p-8 rounded-xl shadow-inner font-narrative text-base sm:text-lg leading-relaxed relative decorative-border">
+                        <svg class="w-10 h-10 absolute top-4 left-4 text-royal-gold opacity-20 pointer-events-none" fill="currentColor" viewBox="0 0 24 24"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
+                        <p class="relative z-10 pl-4 italic">
+                            "Everyone thinks I am selfish, but they never heard my side. Years earlier, I
+                            <span class="tense-token text-royal-gold font-bold not-italic border-b-2 border-royal-gold cursor-help" data-tense="past-perfect" title="Past Perfect — Backstory before the main event">had locked</span>
+                            the sun in a cedar box not out of greed, but because its fierce rays
+                            <span class="tense-token text-royal-gold font-bold not-italic border-b-2 border-royal-gold cursor-help" data-tense="past-perfect" title="Past Perfect — Reason from the past">had scorched</span>
+                            our valleys. One quiet evening, while the wind
+                            <span class="tense-token text-cyan-300 font-bold not-italic border-b-2 border-cyan-300 cursor-help" data-tense="past-continuous" title="Past Continuous — Setting the atmosphere">was whispering</span>
+                            through the pines and my grandson
+                            <span class="tense-token text-cyan-300 font-bold not-italic border-b-2 border-cyan-300 cursor-help" data-tense="past-continuous" title="Past Continuous — Ongoing action">was playing</span>
+                            near the fire, he suddenly
+                            <span class="tense-token text-pink-300 font-bold not-italic border-b-2 border-pink-300 cursor-help" data-tense="past-simple" title="Past Simple — Main interrupting event">began</span>
+                            crying for the glowing box. I
+                            <span class="tense-token text-pink-300 font-bold not-italic border-b-2 border-pink-300 cursor-help" data-tense="past-simple" title="Past Simple — Main event">didn't realize</span>
+                            that the clever Raven
+                            <span class="tense-token text-royal-gold font-bold not-italic border-b-2 border-royal-gold cursor-help" data-tense="past-perfect" title="Past Perfect — Earlier secret action">had disguised</span>
+                            himself as a child. I simply
+                            <span class="tense-token text-pink-300 font-bold not-italic border-b-2 border-pink-300 cursor-help" data-tense="past-simple" title="Past Simple — Main event">handed</span>
+                            him the box to make him smile—and in a flash, he
+                            <span class="tense-token text-pink-300 font-bold not-italic border-b-2 border-pink-300 cursor-help" data-tense="past-simple" title="Past Simple — Main event">flew</span>
+                            away with the light I
+                            <span class="tense-token text-cyan-300 font-bold not-italic border-b-2 border-cyan-300 cursor-help" data-tense="past-continuous" title="Past Continuous — Background state">was guarding</span>
+                            for our village!"
+                        </p>
+                        <div class="mt-5 pt-3 border-t border-white/15 flex flex-wrap gap-4 text-xs font-body not-italic text-gray-200">
+                            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-pink-300 inline-block"></span> Past Simple (Main Events)</span>
+                            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-300 inline-block"></span> Past Continuous (Background)</span>
+                            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-royal-gold inline-block"></span> Past Perfect (Backstory)</span>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Right Column: Grammar Toolkit & Connectors (5 cols) -->
+            <div id="grammar-toolkit" class="lg:col-span-5 flex flex-col gap-6">
+
+                <!-- Grammar in Action -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border-2 border-royal-gold">
+                    <div class="text-center mb-6">
+                        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-parchment border border-royal-gold mb-2">
+                            <svg class="w-6 h-6 text-mystic-purple" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                        </div>
+                        <h2 class="text-2xl font-fantasy text-mystic-purple">Grammar in Action</h2>
+                        <p class="text-sm text-gray-500">Narrative Tenses Toolkit</p>
+                    </div>
+
+                    <!-- Grammar Card 1: Past Simple -->
+                    <div class="mb-5">
+                        <div class="flex items-baseline justify-between mb-1">
+                            <h3 class="text-pink-700 font-bold text-lg">Past Simple</h3>
+                            <span class="text-xs font-mono bg-pink-50 text-pink-700 px-2 py-0.5 rounded">verb + -ed / V2</span>
+                        </div>
+                        <p class="text-xs uppercase tracking-wide text-gray-500 mb-2">The Main Events</p>
+                        <div class="bg-pink-50 p-3.5 rounded-lg border-l-4 border-pink-700 text-sm text-ink">
+                            Use for the <strong>main actions</strong> that move the plot forward in sequence, telling the reader exactly what happened next.
+                            <em class="text-gray-700 block mt-1.5">"He <strong>snatched</strong> the box, <strong>laughed</strong> loudly, and <strong>vanished</strong> into the night."</em>
+                        </div>
+                    </div>
+
+                    <!-- Grammar Card 2: Past Continuous -->
+                    <div class="mb-5">
+                        <div class="flex items-baseline justify-between mb-1">
+                            <h3 class="text-cyan-700 font-bold text-lg">Past Continuous</h3>
+                            <span class="text-xs font-mono bg-cyan-50 text-cyan-700 px-2 py-0.5 rounded">was / were + -ing</span>
+                        </div>
+                        <p class="text-xs uppercase tracking-wide text-gray-500 mb-2">Setting the Scene &amp; Atmosphere</p>
+                        <div class="bg-cyan-50 p-3.5 rounded-lg border-l-4 border-cyan-700 text-sm text-ink">
+                            Use to <strong>set the scene</strong>—describing weather, sounds, and ongoing actions that were happening when a sudden event interrupted.
+                            <em class="text-gray-700 block mt-1.5">"The wind <strong>was howling</strong> and I <strong>was stirring</strong> my soup when someone knocked."</em>
+                        </div>
+                    </div>
+
+                    <!-- Grammar Card 3: Past Perfect -->
+                    <div>
+                        <div class="flex items-baseline justify-between mb-1">
+                            <h3 class="text-amber-700 font-bold text-lg">Past Perfect</h3>
+                            <span class="text-xs font-mono bg-amber-50 text-amber-700 px-2 py-0.5 rounded">had + past participle</span>
+                        </div>
+                        <p class="text-xs uppercase tracking-wide text-gray-500 mb-2">The Backstory &amp; Flashbacks</p>
+                        <div class="bg-amber-50 p-3.5 rounded-lg border-l-4 border-amber-600 text-sm text-ink">
+                            Use for <strong>flashbacks</strong> and <strong>reasons</strong>. It shows what <em>had already happened</em> before the main scene, revealing a character's motivation.
+                            <em class="text-gray-700 block mt-1.5">"I was furious because he <strong>had broken</strong> his promise to leave the forest alone."</em>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Connectors Box -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border-2 border-royal-gold relative">
+                    <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-royal-gold text-mystic-purple px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow-sm whitespace-nowrap">
+                        Flow &amp; Clarity
+                    </div>
+
+                    <div class="text-center mb-4 mt-2">
+                        <h2 class="text-xl font-fantasy text-mystic-purple">Making Connections</h2>
+                        <p class="text-xs text-gray-500">Guide the reader smoothly through your twist</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- Sequence -->
+                        <div class="flex gap-3 items-start">
+                            <div class="bg-indigo-100 text-indigo-800 py-1.5 px-2 rounded text-[11px] font-bold w-20 text-center shrink-0 mt-0.5">SEQUENCE</div>
+                            <div class="text-sm text-ink">
+                                <span class="font-semibold text-gray-800">Once upon a time, At first, Later, After that, Eventually, Finally</span>
+                                <p class="text-xs text-gray-500 mt-1 italic">"<strong>Eventually</strong>, the villagers realized I was trying to help."</p>
+                            </div>
+                        </div>
+
+                        <!-- Action / Surprise -->
+                        <div class="flex gap-3 items-start">
+                            <div class="bg-pink-100 text-pink-800 py-1.5 px-2 rounded text-[11px] font-bold w-20 text-center shrink-0 mt-0.5">SURPRISE</div>
+                            <div class="text-sm text-ink">
+                                <span class="font-semibold text-gray-800">Suddenly, Unexpectedly, Just then, Meanwhile, All at once</span>
+                                <p class="text-xs text-gray-500 mt-1 italic">"<strong>Meanwhile</strong>, Goldilocks was helping herself to my porridge!"</p>
+                            </div>
+                        </div>
+
+                        <!-- Contrast & Cause -->
+                        <div class="flex gap-3 items-start">
+                            <div class="bg-amber-100 text-amber-800 py-1.5 px-2 rounded text-[11px] font-bold w-20 text-center shrink-0 mt-0.5">CONTRAST</div>
+                            <div class="text-sm text-ink">
+                                <span class="font-semibold text-gray-800">Although, However, Because, So, As a result</span>
+                                <p class="text-xs text-gray-500 mt-1 italic">"<strong>Although</strong> I looked fierce, I was simply trying to protect my home."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Storyteller's Tip Box -->
+                <div class="bg-mystic-dark text-parchment p-5 rounded-xl shadow-lg border border-royal-gold/40">
+                    <h4 class="font-fantasy text-royal-gold text-lg mb-2">
+                        <svg class="w-5 h-5 inline-block mr-1.5 -mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 18h6m-5 4h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Storyteller's Tip
+                    </h4>
+                    <p class="text-sm text-gray-200 leading-relaxed">
+                        Start right in the middle of a sensory moment (weather, sounds, smells) using the <strong>Past Continuous</strong>, then drop in one surprising secret with the <strong>Past Perfect</strong> to hook your reader from the very first lines!
+                    </p>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Interactive Story Studio Section (Full Width) -->
+        <section id="story-studio" class="px-5 sm:px-8 md:px-10 pb-10">
+            <div class="bg-white rounded-2xl shadow-lg border-2 border-royal-gold overflow-hidden">
+                <div class="bg-mystic-purple text-parchment px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <div>
+                        <span class="text-royal-gold text-xs uppercase tracking-widest font-bold block">Interactive Workspace</span>
+                        <h2 class="text-2xl font-fantasy text-white">Story Twist Studio</h2>
+                    </div>
+                    <div class="flex gap-2 print:hidden">
+                        <button type="button" id="tab-planner-btn" class="tab-btn-active px-4 py-2 rounded-lg text-xs font-bold border border-royal-gold transition-colors cursor-pointer">
+                            <svg class="w-3.5 h-3.5 inline-block mr-1.5 -mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="15.5" cy="8.5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="8.5" cy="15.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/></svg>1. Idea Generator
+                        </button>
+                        <button type="button" id="tab-draft-btn" class="px-4 py-2 rounded-lg text-xs font-bold border border-white/25 text-white hover:bg-white/10 transition-colors cursor-pointer">
+                            <svg class="w-3.5 h-3.5 inline-block mr-1.5 -mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l7-7 3 3-7 7-3-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>2. Draft &amp; Check
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Panel 1: Folk Tale Twist Idea Generator -->
+                <div id="panel-planner" class="p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                        <p class="text-sm text-ink">
+                            Pick a classic folk tale below—or spin for a random prompt—to spark your backstory, scene, and main twist.
+                        </p>
+                        <button type="button" id="random-tale-btn" class="bg-royal-gold hover:bg-yellow-400 text-mystic-purple font-bold px-4 py-2 rounded-full text-xs uppercase tracking-wider shadow transition transform hover:scale-105 cursor-pointer shrink-0 print:hidden">
+                            <svg class="w-3.5 h-3.5 inline-block mr-1.5 -mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>Surprise Me
+                        </button>
+                    </div>
+
+                    <!-- Tale Selector Pills -->
+                    <div id="tale-selector" class="flex flex-wrap gap-2 mb-6 print:hidden">
+                        <!-- Injected by JS -->
+                    </div>
+
+                    <!-- Selected Tale Blueprint -->
+                    <div id="tale-blueprint" class="bg-parchment rounded-xl border border-amber-200 p-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-amber-200/80">
+                            <div>
+                                <span class="text-xs uppercase tracking-wider text-gray-500 font-semibold">Original Tale</span>
+                                <h3 id="bp-tale" class="text-xl font-fantasy text-mystic-purple">Little Red Riding Hood</h3>
+                            </div>
+                            <div class="bg-mystic-purple text-royal-gold px-3 py-1 rounded-full text-xs font-bold">
+                                <svg class="w-3.5 h-3.5 inline-block mr-1.5 -mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Narrator: <span id="bp-narrator">The Big Bad Wolf</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-white p-4 rounded-lg border-l-4 border-amber-600 shadow-sm">
+                                <div class="text-xs font-bold uppercase text-amber-700 mb-1">1. Backstory (Past Perfect)</div>
+                                <p id="bp-backstory" class="text-sm text-ink font-narrative italic"></p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border-l-4 border-cyan-700 shadow-sm">
+                                <div class="text-xs font-bold uppercase text-cyan-700 mb-1">2. Setting the Scene (Past Continuous)</div>
+                                <p id="bp-scene" class="text-sm text-ink font-narrative italic"></p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border-l-4 border-pink-700 shadow-sm">
+                                <div class="text-xs font-bold uppercase text-pink-700 mb-1">3. The Turning Point (Past Simple)</div>
+                                <p id="bp-turning" class="text-sm text-ink font-narrative italic"></p>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-amber-200/80 print:hidden">
+                            <p class="text-xs text-gray-600">
+                                <svg class="w-3.5 h-3.5 inline-block text-amber-600 mr-1 -mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>
+                                Ready to write this version? Send these sentence starters straight into your draft pad.
+                            </p>
+                            <button type="button" id="use-starter-btn" class="bg-mystic-purple hover:bg-mystic-dark text-white text-xs font-bold px-4 py-2 rounded-lg transition-colors cursor-pointer">
+                                Load Starter into Draft Pad <svg class="w-3.5 h-3.5 inline-block ml-1.5 -mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 2: Draft & Self-Check Pad -->
+                <div id="panel-draft" class="p-6 hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-8 flex flex-col">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <label for="story-title" class="text-xs font-bold uppercase tracking-wider text-mystic-purple">Your Twisted Tale Title</label>
+                                <span id="save-status" class="text-xs text-gray-500">Draft saves automatically on this device</span>
+                            </div>
+                            <input type="text" id="story-title" placeholder="e.g., The True Story of the Gingerbread House" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-mystic-purple focus:ring-2 focus:ring-purple-200 outline-none text-sm font-semibold mb-4">
+
+                            <div class="flex items-center justify-between mb-2">
+                                <label for="story-draft" class="text-xs font-bold uppercase tracking-wider text-mystic-purple">Your Story (Target: 150–200 words)</label>
+                                <span id="word-count-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-700">0 words</span>
+                            </div>
+                            <textarea id="story-draft" rows="9" placeholder="Begin your retelling in the first person ('I')..." class="w-full p-4 rounded-lg border border-gray-300 focus:border-mystic-purple focus:ring-2 focus:ring-purple-200 outline-none text-sm leading-relaxed font-narrative resize-y"></textarea>
+
+                            <div class="mt-3 flex flex-wrap items-center justify-between gap-2 print:hidden">
+                                <div class="flex gap-2">
+                                    <button type="button" id="copy-draft-btn" class="px-3.5 py-2 rounded-lg bg-mystic-purple hover:bg-mystic-dark text-white text-xs font-bold transition-colors cursor-pointer">
+                                        <svg class="w-3.5 h-3.5 inline-block mr-1.5 -mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy Story
+                                    </button>
+                                    <button type="button" id="clear-draft-btn" class="px-3.5 py-2 rounded-lg bg-gray-100 hover:bg-red-50 hover:text-red-700 text-gray-700 text-xs font-semibold transition-colors cursor-pointer">
+                                        <svg class="w-3.5 h-3.5 inline-block mr-1.5 -mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>Clear
+                                    </button>
+                                </div>
+                                <span id="copy-toast" class="text-xs font-semibold text-emerald-700 opacity-0 transition-opacity">Copied to clipboard!</span>
+                            </div>
+                        </div>
+
+                        <!-- Live Self-Check Checklist -->
+                        <div class="lg:col-span-4 bg-parchment p-5 rounded-xl border border-amber-200">
+                            <h3 class="font-fantasy font-bold text-lg text-mystic-purple mb-1">Writer's Self-Check</h3>
+                            <p class="text-xs text-gray-500 mb-4">Tick off each goal as you revise your draft.</p>
+                            <div class="space-y-3 text-sm" id="checklist-items">
+                                <label class="flex items-start gap-2.5 cursor-pointer">
+                                    <input type="checkbox" class="mt-1 accent-purple-900 checklist-box">
+                                    <span class="text-ink text-xs sm:text-sm">Written in <strong>1st person ("I")</strong> from a fresh point of view</span>
+                                </label>
+                                <label class="flex items-start gap-2.5 cursor-pointer">
+                                    <input type="checkbox" class="mt-1 accent-purple-900 checklist-box">
+                                    <span class="text-ink text-xs sm:text-sm">Includes <strong>Past Simple</strong> for the main sequence of events</span>
+                                </label>
+                                <label class="flex items-start gap-2.5 cursor-pointer">
+                                    <input type="checkbox" class="mt-1 accent-purple-900 checklist-box">
+                                    <span class="text-ink text-xs sm:text-sm">Includes <strong>Past Continuous</strong> to set the scene or atmosphere</span>
+                                </label>
+                                <label class="flex items-start gap-2.5 cursor-pointer">
+                                    <input type="checkbox" class="mt-1 accent-purple-900 checklist-box">
+                                    <span class="text-ink text-xs sm:text-sm">Includes <strong>Past Perfect</strong> to reveal a backstory or reason</span>
+                                </label>
+                                <label class="flex items-start gap-2.5 cursor-pointer">
+                                    <input type="checkbox" class="mt-1 accent-purple-900 checklist-box">
+                                    <span class="text-ink text-xs sm:text-sm">Uses at least <strong>3 connectors</strong> (e.g., <em>Suddenly, Although, Eventually</em>)</span>
+                                </label>
+                                <label class="flex items-start gap-2.5 cursor-pointer">
+                                    <input type="checkbox" class="mt-1 accent-purple-900 checklist-box">
+                                    <span class="text-ink text-xs sm:text-sm">Length is between <strong>150 and 200 words</strong></span>
+                                </label>
+                            </div>
+                            <div class="mt-5 pt-3 border-t border-amber-200/80">
+                                <div class="flex items-center justify-between text-xs font-bold text-mystic-purple mb-1.5">
+                                    <span>Readiness</span>
+                                    <span id="checklist-progress-text">0 / 6</span>
+                                </div>
+                                <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                                    <div id="checklist-progress-bar" class="h-full bg-royal-gold transition-all duration-300" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-gray-100 p-4 text-center border-t border-gray-200">
+            <p class="text-gray-600 text-xs sm:text-sm font-body">
+                Reference: Student Book p. 31 &bull; English Creative Writing &amp; Narrative Tenses
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- Floating Print Button -->
+    <div class="fixed bottom-4 right-4 print:hidden z-40">
+        <button type="button" id="print-btn" class="bg-royal-gold hover:bg-yellow-500 text-mystic-purple font-bold py-2.5 px-5 rounded-full shadow-xl transition-all transform hover:scale-105 flex items-center gap-2 border-2 border-mystic-purple text-sm cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Print Lesson
+        </button>
+    </div>
+
+    <!-- INTERACTIVE NARRATIVE TENSES QUIZ MODAL -->
+    <div id="quiz-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="quiz-modal-title">
+        <!-- Backdrop -->
+        <div id="quiz-backdrop" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+
+        <!-- Modal Content -->
+        <div class="relative bg-gradient-to-br from-gray-900 to-indigo-950 w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl border border-white/10 flex flex-col text-white">
+
+            <!-- Close Button -->
+            <button type="button" id="close-quiz-btn" aria-label="Close challenge" class="absolute top-4 right-4 text-white/60 hover:text-white z-20 w-9 h-9 rounded-full hover:bg-white/10 flex items-center justify-center cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+
+            <!-- Quiz Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[540px]">
+
+                <!-- Left Panel (4 cols) -->
+                <div class="lg:col-span-4 bg-black/25 p-6 lg:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
+                    <div>
+                        <span class="text-royal-gold tracking-widest text-xs font-bold uppercase mb-2 block">English Craft Lab</span>
+                        <h2 id="quiz-modal-title" class="text-3xl font-fantasy text-white mb-2 leading-tight">
+                            Master the <br><span class="text-royal-gold">Twist</span>
+                        </h2>
+                        <p class="text-gray-300 text-sm">Pick the exact narrative tense or connector that brings each twisted folk tale to life.</p>
+
+                        <div class="bg-white/5 p-4 rounded-xl border-l-4 border-royal-gold mt-6">
+                            <h3 class="text-royal-gold font-bold uppercase text-[11px] tracking-wider mb-1">Language Focus:</h3>
+                            <div id="focus-title" class="text-lg font-fantasy text-white mb-1.5">Loading...</div>
+                            <p id="focus-tip" class="text-gray-300 italic text-xs leading-relaxed">Loading...</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-5 flex items-center justify-between border-t border-white/10">
+                        <div class="text-xs text-gray-400">Round <span id="current-round">1</span> / <span id="total-rounds">6</span></div>
+                        <div class="text-base font-bold text-royal-gold">Score: <span id="score">0</span></div>
+                    </div>
+                </div>
+
+                <!-- Right Panel (8 cols) -->
+                <div class="lg:col-span-8 p-6 lg:p-8 bg-white text-gray-800 relative flex flex-col">
+
+                    <!-- Result Screen -->
+                    <div id="result-screen" class="hidden absolute inset-0 bg-mystic-dark z-20 flex-col items-center justify-center text-center p-8 text-white">
+                        <svg class="w-16 h-16 text-royal-gold mb-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                        <h2 class="text-3xl font-fantasy mb-3">Storyteller Certified!</h2>
+                        <p class="text-lg text-gray-200 mb-2">
+                            You scored <span id="final-score" class="text-royal-gold font-bold">0</span> out of <span id="final-total">6</span>
+                        </p>
+                        <p id="final-message" class="text-sm text-gray-300 max-w-md mb-8"></p>
+                        <div class="flex flex-wrap justify-center gap-3">
+                            <button type="button" id="reset-quiz-btn" class="px-6 py-2.5 bg-royal-gold text-mystic-dark font-bold rounded-full hover:bg-yellow-400 transition-colors cursor-pointer text-sm">
+                                Try Again
+                            </button>
+                            <button type="button" id="done-quiz-btn" class="px-6 py-2.5 border border-white/30 hover:bg-white/10 text-white font-bold rounded-full transition-colors cursor-pointer text-sm">
+                                Back to Lesson
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Scenario Header -->
+                    <div class="mb-5 text-center pr-6">
+                        <div class="inline-block bg-mystic-purple text-white px-3 py-1 rounded-full text-xs uppercase tracking-wider mb-2">
+                            <svg class="w-3.5 h-3.5 inline-block mr-1.5 -mt-0.5 text-royal-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path stroke-linecap="round" stroke-linejoin="round" d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span id="scenario-tale">Folk Tale</span>
+                        </div>
+                        <h3 id="scenario-prompt" class="text-lg sm:text-xl font-narrative text-mystic-dark leading-snug">Prompt...</h3>
+                    </div>
+
+                    <!-- Choice Cards -->
+                    <div id="cards-container" class="grid grid-cols-1 gap-3 mb-5 flex-grow">
+                        <!-- Injected by JS -->
+                    </div>
+
+                    <!-- Feedback Box -->
+                    <div id="feedback-area" class="hidden bg-gray-100 p-4 rounded-xl border border-gray-200 mt-auto">
+                        <div class="flex items-start gap-3">
+                            <div id="feedback-icon" class="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm shrink-0"></div>
+                            <div>
+                                <h4 id="feedback-title" class="font-bold text-sm mb-1">Result</h4>
+                                <p id="feedback-text" class="text-xs text-gray-700 leading-relaxed"></p>
+                            </div>
+                        </div>
+                        <div class="text-right mt-3">
+                            <button type="button" id="next-btn" class="bg-mystic-purple text-white px-4 py-1.5 rounded-lg hover:bg-mystic-dark transition-colors text-xs font-bold shadow cursor-pointer">
+                                Next Round <svg class="w-3.5 h-3.5 inline-block ml-1.5 -mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. DATA: TWISTED FOLK TALE BLUEPRINTS ---
+        const taleBlueprints = [
+            {
+                id: 'wolf',
+                title: 'The Three Little Pigs',
+                narrator: 'The Big Bad Wolf',
+                backstory: 'I had promised my grandmother I would bake her a birthday cake, so I needed to borrow a cup of sugar.',
+                scene: 'The icy wind was blowing through the valley and I was sneezing nonstop as I walked up to the straw house.',
+                turning: 'I knocked politely, took a deep breath to call out, and accidentally sneezed the whole house down!'
+            },
+            {
+                id: 'giant',
+                title: 'Jack and the Beanstalk',
+                narrator: 'The Cloud Giant',
+                backstory: 'Years earlier, a thief had stolen my family\'s golden harp and hidden it far below the clouds.',
+                scene: 'Rain was tapping softly against the castle roof while I was counting my last silver coins.',
+                turning: 'Suddenly, a tiny stranger crept out from behind the teapot, grabbed my golden hen, and raced for the door!'
+            },
+            {
+                id: 'witch',
+                title: 'Hansel and Gretel',
+                narrator: 'The Forest Baker',
+                backstory: 'I had spent the entire winter repairing my gingerbread cottage after a terrible autumn storm.',
+                scene: 'I was baking fresh cinnamon loaves inside when I heard strange crunching noises near the front window.',
+                turning: 'I stepped outside and discovered two children breaking pieces off my newly frosted roof!'
+            },
+            {
+                id: 'bears',
+                title: 'Goldilocks and the Three Bears',
+                narrator: 'Baby Bear',
+                backstory: 'My grandfather had carved that tiny wooden chair for my fifth birthday—it was my favorite possession.',
+                scene: 'We were enjoying a peaceful morning walk while our hot porridge was cooling on the kitchen table.',
+                turning: 'When we returned, we found my bowl completely empty and my treasured chair smashed into pieces!'
+            },
+            {
+                id: 'mirror',
+                title: 'Snow White',
+                narrator: 'The Magic Mirror',
+                backstory: 'An ancient spell had forced me to speak only the literal truth, no matter how awkward the moment.',
+                scene: 'Dust was floating in the moonlight and the Queen was pacing impatiently across the stone floor.',
+                turning: 'She demanded an honest answer, so I spoke the truth—and immediately regretted the storm it caused!'
+            },
+            {
+                id: 'chief',
+                title: 'Raven Steals the Sun',
+                narrator: 'The Village Chief',
+                backstory: 'I had locked the bright sun inside a cedar box because its fierce heat had dried up our rivers.',
+                scene: 'My grandson was playing quietly by the hearth while the evening wind was humming outside.',
+                turning: 'He begged to hold the box, and the moment I opened the lid, he transformed into Raven and soared away!'
+            }
+        ];
+
+        // --- 2. DATA: NARRATIVE TENSES & CONNECTORS QUIZ ---
+        const quizData = [
+            {
+                focus: 'Past Continuous vs. Past Simple',
+                tip: 'Use Past Continuous for the ongoing background scene, and Past Simple for the sudden interrupting action.',
+                tale: 'The Three Little Pigs (Wolf\'s POV)',
+                prompt: 'Complete the wolf\'s opening scene: "I _____ to the straw door when a terrible sneeze suddenly _____ me."',
+                options: [
+                    {
+                        label: 'A',
+                        tag: 'Ongoing + Interruption',
+                        text: 'was walking ... hit',
+                        isCorrect: true,
+                        explanation: 'Correct! <strong>was walking</strong> (Past Continuous) sets the ongoing background action, while <strong>hit</strong> (Past Simple) delivers the sudden interruption.'
+                    },
+                    {
+                        label: 'B',
+                        tag: 'Two Past Perfects',
+                        text: 'had walked ... had hit',
+                        isCorrect: false,
+                        explanation: 'Not quite. Using Past Perfect for both verbs makes it unclear which action was in progress and which interrupted it.'
+                    },
+                    {
+                        label: 'C',
+                        tag: 'Reversed Tenses',
+                        text: 'walked ... was hitting',
+                        isCorrect: false,
+                        explanation: 'Not quite. A sudden sneeze is a short interrupting action, so it needs the <strong>Past Simple</strong> (<em>hit</em>), not Past Continuous.'
+                    }
+                ]
+            },
+            {
+                focus: 'Past Perfect (Backstory)',
+                tip: 'Use Past Perfect (had + past participle) to show an earlier event that happened before the main past moment.',
+                tale: 'Jack and the Beanstalk (Giant\'s POV)',
+                prompt: 'Choose the sentence that clearly shows the backstory BEFORE Jack arrived:',
+                options: [
+                    {
+                        label: 'A',
+                        tag: 'Past Simple only',
+                        text: 'I was exhausted because I worked in the cloud gardens all morning.',
+                        isCorrect: false,
+                        explanation: 'Close, but <strong>Past Perfect</strong> (<em>had worked</em>) makes the earlier timeline crystal clear when explaining a past reason.'
+                    },
+                    {
+                        label: 'B',
+                        tag: 'Past Perfect backstory',
+                        text: 'I was exhausted because I had worked in the cloud gardens all morning.',
+                        isCorrect: true,
+                        explanation: 'Correct! <strong>had worked</strong> (Past Perfect) shows the hard work happened earlier and explains why the Giant was already exhausted.'
+                    },
+                    {
+                        label: 'C',
+                        tag: 'Present Perfect',
+                        text: 'I was exhausted because I have worked in the cloud gardens all morning.',
+                        isCorrect: false,
+                        explanation: 'Not quite. Present Perfect (<em>have worked</em>) connects to now, not to a past narrative.'
+                    }
+                ]
+            },
+            {
+                focus: 'Connectors of Contrast',
+                tip: 'Contrast connectors (Although, However) help you flip the reader\'s expectations in a twisted tale.',
+                tale: 'Hansel and Gretel (Baker\'s POV)',
+                prompt: 'Which connector best highlights the twist? "_____ everyone called me a wicked witch, I was simply a lonely baker."',
+                options: [
+                    {
+                        label: 'A',
+                        tag: 'Sequence',
+                        text: 'After that',
+                        isCorrect: false,
+                        explanation: 'Not quite. <em>After that</em> shows time order, not contrast between rumor and reality.'
+                    },
+                    {
+                        label: 'B',
+                        tag: 'Result',
+                        text: 'As a result',
+                        isCorrect: false,
+                        explanation: 'Not quite. <em>As a result</em> shows a consequence, whereas these two ideas contrast with each other.'
+                    },
+                    {
+                        label: 'C',
+                        tag: 'Contrast',
+                        text: 'Although',
+                        isCorrect: true,
+                        explanation: 'Correct! <strong>Although</strong> neatly contrasts the villagers\' rumor with the narrator\'s true identity.'
+                    }
+                ]
+            },
+            {
+                focus: 'Past Simple (Plot Sequence)',
+                tip: 'Use Past Simple verbs in a row to describe fast, sequential actions that drive the climax.',
+                tale: 'Goldilocks (Baby Bear\'s POV)',
+                prompt: 'Choose the most natural sequence of fast actions at the climax:',
+                options: [
+                    {
+                        label: 'A',
+                        tag: 'Sequential Past Simple',
+                        text: 'Goldilocks jumped out of bed, raced down the stairs, and vanished into the trees.',
+                        isCorrect: true,
+                        explanation: 'Correct! Three <strong>Past Simple</strong> verbs (<em>jumped, raced, vanished</em>) create a crisp, fast-paced sequence of events.'
+                    },
+                    {
+                        label: 'B',
+                        tag: 'All Past Continuous',
+                        text: 'Goldilocks was jumping out of bed, was racing down the stairs, and was vanishing.',
+                        isCorrect: false,
+                        explanation: 'Not quite. Past Continuous makes the actions sound simultaneous and slow rather than one quick sequence.'
+                    },
+                    {
+                        label: 'C',
+                        tag: 'Mixed Present & Past',
+                        text: 'Goldilocks jumped out of bed, races down the stairs, and vanished into the trees.',
+                        isCorrect: false,
+                        explanation: 'Watch out for tense shifts! <em>races</em> jumps into Present Simple—keep all narrative actions in the past.'
+                    }
+                ]
+            },
+            {
+                focus: 'Connectors of Surprise & Parallel Action',
+                tip: 'Use Meanwhile for two actions happening at the same time, and Suddenly for an unexpected turn.',
+                tale: 'Cinderella (Stepsister\'s POV)',
+                prompt: 'Choose the best connector: "I was searching everywhere for my lost glove. _____, my stepsister was quietly slipping into the royal ballroom."',
+                options: [
+                    {
+                        label: 'A',
+                        tag: 'Parallel action',
+                        text: 'Meanwhile',
+                        isCorrect: true,
+                        explanation: 'Correct! <strong>Meanwhile</strong> pairs naturally with <strong>Past Continuous</strong> to show two scenes happening at the exact same time.'
+                    },
+                    {
+                        label: 'B',
+                        tag: 'Conclusion',
+                        text: 'Finally',
+                        isCorrect: false,
+                        explanation: 'Not quite. <em>Finally</em> signals the end of a sequence, not a simultaneous background event.'
+                    },
+                    {
+                        label: 'C',
+                        tag: 'Cause',
+                        text: 'Because',
+                        isCorrect: false,
+                        explanation: 'Not quite. One event did not cause the other; they were simply happening at the same time.'
+                    }
+                ]
+            },
+            {
+                focus: 'Combining All Three Narrative Tenses',
+                tip: 'Strong twisted tales blend Past Continuous (scene), Past Simple (event), and Past Perfect (earlier secret).',
+                tale: 'Raven Steals the Sun (Chief\'s POV)',
+                prompt: 'Which sentence combines all three narrative tenses accurately?',
+                options: [
+                    {
+                        label: 'A',
+                        tag: 'Tense mismatch',
+                        text: 'While the fire burned, I noticed someone steals the key I was hiding.',
+                        isCorrect: false,
+                        explanation: 'Not quite. <em>steals</em> is Present Simple, and the earlier hiding action needs <strong>Past Perfect</strong> (<em>had hidden</em>).'
+                    },
+                    {
+                        label: 'B',
+                        tag: 'All 3 tenses blended',
+                        text: 'While the fire was crackling, I noticed that someone had taken the box I kept safe.',
+                        isCorrect: true,
+                        explanation: 'Correct! <strong>was crackling</strong> (Past Continuous) sets the scene, <strong>noticed</strong> (Past Simple) marks the realization, and <strong>had taken</strong> (Past Perfect) reveals what happened earlier.'
+                    },
+                    {
+                        label: 'C',
+                        tag: 'Missing Past Perfect',
+                        text: 'While the fire was crackling, I was noticing that someone was taking the box.',
+                        isCorrect: false,
+                        explanation: 'Not quite. State verbs like <em>notice</em> use Past Simple (<em>noticed</em>), and an already-completed theft calls for Past Perfect (<em>had taken</em>).'
+                    }
+                ]
+            }
+        ];
+
+        // --- 3. MODEL TEXT TENSE HIGHLIGHTING ---
+        const filterButtons = document.querySelectorAll('.tense-filter-btn');
+        const tenseTokens = document.querySelectorAll('.tense-token');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const chosen = btn.dataset.tenseFilter;
+                filterButtons.forEach(b => {
+                    b.classList.remove('ring-2', 'ring-offset-1', 'ring-mystic-purple');
+                });
+                btn.classList.add('ring-2', 'ring-offset-1', 'ring-mystic-purple');
+
+                tenseTokens.forEach(tok => {
+                    if (chosen === 'all') {
+                        tok.classList.remove('tense-dimmed', 'tense-highlighted');
+                    } else if (tok.dataset.tense === chosen) {
+                        tok.classList.remove('tense-dimmed');
+                        tok.classList.add('tense-highlighted');
+                    } else {
+                        tok.classList.add('tense-dimmed');
+                        tok.classList.remove('tense-highlighted');
+                    }
+                });
+            });
+        });
+
+        // --- 4. STORY TWIST STUDIO (PLANNER + DRAFT PAD) ---
+        const tabPlannerBtn = document.getElementById('tab-planner-btn');
+        const tabDraftBtn = document.getElementById('tab-draft-btn');
+        const panelPlanner = document.getElementById('panel-planner');
+        const panelDraft = document.getElementById('panel-draft');
+        const taleSelector = document.getElementById('tale-selector');
+        const bpTale = document.getElementById('bp-tale');
+        const bpNarrator = document.getElementById('bp-narrator');
+        const bpBackstory = document.getElementById('bp-backstory');
+        const bpScene = document.getElementById('bp-scene');
+        const bpTurning = document.getElementById('bp-turning');
+        const randomTaleBtn = document.getElementById('random-tale-btn');
+        const useStarterBtn = document.getElementById('use-starter-btn');
+
+        let activeTaleIndex = 0;
+
+        function switchStudioTab(tab) {
+            if (tab === 'planner') {
+                panelPlanner.classList.remove('hidden');
+                panelDraft.classList.add('hidden');
+                tabPlannerBtn.classList.add('tab-btn-active');
+                tabPlannerBtn.classList.remove('border-white/25', 'text-white');
+                tabDraftBtn.classList.remove('tab-btn-active');
+                tabDraftBtn.classList.add('border-white/25', 'text-white');
+            } else {
+                panelPlanner.classList.add('hidden');
+                panelDraft.classList.remove('hidden');
+                tabDraftBtn.classList.add('tab-btn-active');
+                tabDraftBtn.classList.remove('border-white/25', 'text-white');
+                tabPlannerBtn.classList.remove('tab-btn-active');
+                tabPlannerBtn.classList.add('border-white/25', 'text-white');
+            }
+        }
+
+        tabPlannerBtn.addEventListener('click', () => switchStudioTab('planner'));
+        tabDraftBtn.addEventListener('click', () => switchStudioTab('draft'));
+
+        function renderTalePills() {
+            taleSelector.innerHTML = '';
+            taleBlueprints.forEach((item, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                const isActive = idx === activeTaleIndex;
+                btn.className = isActive
+                    ? 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-mystic-purple text-royal-gold border border-royal-gold shadow-sm cursor-pointer transition-all'
+                    : 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-purple-50 hover:text-mystic-purple border border-gray-200 cursor-pointer transition-all';
+                btn.textContent = item.title;
+                btn.addEventListener('click', () => selectTale(idx));
+                taleSelector.appendChild(btn);
+            });
+        }
+
+        function selectTale(index) {
+            activeTaleIndex = index;
+            const t = taleBlueprints[index];
+            bpTale.textContent = t.title;
+            bpNarrator.textContent = t.narrator;
+            bpBackstory.textContent = '"' + t.backstory + '"';
+            bpScene.textContent = '"' + t.scene + '"';
+            bpTurning.textContent = '"' + t.turning + '"';
+            renderTalePills();
+        }
+
+        randomTaleBtn.addEventListener('click', () => {
+            let nextIdx = Math.floor(Math.random() * taleBlueprints.length);
+            if (nextIdx === activeTaleIndex) {
+                nextIdx = (nextIdx + 1) % taleBlueprints.length;
+            }
+            selectTale(nextIdx);
+        });
+
+        // Draft Pad & LocalStorage
+        const storyTitleInput = document.getElementById('story-title');
+        const storyDraftInput = document.getElementById('story-draft');
+        const wordCountBadge = document.getElementById('word-count-badge');
+        const copyDraftBtn = document.getElementById('copy-draft-btn');
+        const clearDraftBtn = document.getElementById('clear-draft-btn');
+        const copyToast = document.getElementById('copy-toast');
+        const checklistBoxes = document.querySelectorAll('.checklist-box');
+        const checklistProgressText = document.getElementById('checklist-progress-text');
+        const checklistProgressBar = document.getElementById('checklist-progress-bar');
+
+        function updateWordCount() {
+            const text = storyDraftInput.value.trim();
+            const count = text ? text.split(/\s+/).length : 0;
+            wordCountBadge.textContent = count + (count === 1 ? ' word' : ' words');
+            if (count >= 150 && count <= 200) {
+                wordCountBadge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+            } else if (count > 200) {
+                wordCountBadge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+            } else {
+                wordCountBadge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-700';
+            }
+        }
+
+        function saveDraftState() {
+            try {
+                localStorage.setItem('folktale_twist_title', storyTitleInput.value);
+                localStorage.setItem('folktale_twist_draft', storyDraftInput.value);
+            } catch (e) {
+                // Storage unavailable in restricted environments
+            }
+        }
+
+        function loadDraftState() {
+            try {
+                const savedTitle = localStorage.getItem('folktale_twist_title');
+                const savedDraft = localStorage.getItem('folktale_twist_draft');
+                if (savedTitle) storyTitleInput.value = savedTitle;
+                if (savedDraft) storyDraftInput.value = savedDraft;
+            } catch (e) {
+                // Ignore
+            }
+            updateWordCount();
+        }
+
+        storyTitleInput.addEventListener('input', saveDraftState);
+        storyDraftInput.addEventListener('input', () => {
+            updateWordCount();
+            saveDraftState();
+        });
+
+        useStarterBtn.addEventListener('click', () => {
+            const t = taleBlueprints[activeTaleIndex];
+            storyTitleInput.value = t.title + ' — ' + t.narrator + '\'s Side';
+            storyDraftInput.value = t.backstory + ' ' + t.scene + ' ' + t.turning + ' ';
+            updateWordCount();
+            saveDraftState();
+            switchStudioTab('draft');
+            storyDraftInput.focus();
+        });
+
+        copyDraftBtn.addEventListener('click', () => {
+            const fullText = (storyTitleInput.value ? storyTitleInput.value + '\n\n' : '') + storyDraftInput.value;
+            if (!fullText.trim()) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(fullText).then(showCopyToast).catch(() => fallbackCopy(fullText));
+            } else {
+                fallbackCopy(fullText);
+            }
+        });
+
+        function fallbackCopy(text) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            try { document.execCommand('copy'); showCopyToast(); } catch (e) {}
+            document.body.removeChild(temp);
+        }
+
+        function showCopyToast() {
+            copyToast.classList.remove('opacity-0');
+            setTimeout(() => copyToast.classList.add('opacity-0'), 2200);
+        }
+
+        clearDraftBtn.addEventListener('click', () => {
+            storyTitleInput.value = '';
+            storyDraftInput.value = '';
+            updateWordCount();
+            saveDraftState();
+        });
+
+        function updateChecklistProgress() {
+            const total = checklistBoxes.length;
+            const checked = Array.from(checklistBoxes).filter(b => b.checked).length;
+            checklistProgressText.textContent = checked + ' / ' + total;
+            checklistProgressBar.style.width = Math.round((checked / total) * 100) + '%';
+        }
+
+        checklistBoxes.forEach(box => box.addEventListener('change', updateChecklistProgress));
+
+        // --- 5. INTERACTIVE GRAMMAR QUIZ MODAL ---
+        let currentRoundIndex = 0;
+        let score = 0;
+        let canClick = true;
+
+        const quizModal = document.getElementById('quiz-modal');
+        const openQuizBtn = document.getElementById('open-quiz-btn');
+        const closeQuizBtn = document.getElementById('close-quiz-btn');
+        const quizBackdrop = document.getElementById('quiz-backdrop');
+        const resetQuizBtn = document.getElementById('reset-quiz-btn');
+        const doneQuizBtn = document.getElementById('done-quiz-btn');
+        const focusTitle = document.getElementById('focus-title');
+        const focusTip = document.getElementById('focus-tip');
+        const currentRoundEl = document.getElementById('current-round');
+        const totalRoundsEl = document.getElementById('total-rounds');
+        const scoreEl = document.getElementById('score');
+        const scenarioTale = document.getElementById('scenario-tale');
+        const scenarioPrompt = document.getElementById('scenario-prompt');
+        const cardsContainer = document.getElementById('cards-container');
+        const feedbackArea = document.getElementById('feedback-area');
+        const feedbackIcon = document.getElementById('feedback-icon');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackText = document.getElementById('feedback-text');
+        const nextBtn = document.getElementById('next-btn');
+        const resultScreen = document.getElementById('result-screen');
+        const finalScoreEl = document.getElementById('final-score');
+        const finalTotalEl = document.getElementById('final-total');
+        const finalMessageEl = document.getElementById('final-message');
+
+        function openQuiz() {
+            quizModal.classList.remove('hidden');
+            if (score === 0 && currentRoundIndex === 0) {
+                loadRound(0);
+            }
+        }
+
+        function closeQuiz() {
+            quizModal.classList.add('hidden');
+        }
+
+        function resetQuiz() {
+            currentRoundIndex = 0;
+            score = 0;
+            scoreEl.textContent = '0';
+            resultScreen.classList.add('hidden');
+            resultScreen.classList.remove('flex');
+            loadRound(0);
+        }
+
+        function loadRound(index) {
+            const data = quizData[index];
+            focusTitle.textContent = data.focus;
+            focusTip.textContent = data.tip;
+            currentRoundEl.textContent = String(index + 1);
+            totalRoundsEl.textContent = String(quizData.length);
+            scenarioTale.textContent = data.tale;
+            scenarioPrompt.textContent = data.prompt;
+
+            feedbackArea.classList.add('hidden');
+            cardsContainer.innerHTML = '';
+            canClick = true;
+
+            nextBtn.innerHTML = index === quizData.length - 1
+                ? 'See Results <svg class="w-3.5 h-3.5 inline-block ml-1.5 -mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>'
+                : 'Next Round <svg class="w-3.5 h-3.5 inline-block ml-1.5 -mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+
+            data.options.forEach(opt => {
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'w-full text-left bg-white border-2 border-gray-200 rounded-xl p-4 cursor-pointer hover:border-royal-gold flex flex-col transition-all';
+                card.addEventListener('click', () => handleAnswer(opt, card));
+
+                card.innerHTML = `
+                    <div class="flex items-center gap-3 mb-1.5">
+                        <div class="w-6 h-6 rounded-full bg-mystic-purple text-white flex items-center justify-center font-bold text-xs shrink-0">${opt.label}</div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-gray-500">${opt.tag}</span>
+                    </div>
+                    <p class="text-sm sm:text-base text-gray-800 font-narrative">"${opt.text}"</p>
+                `;
+                cardsContainer.appendChild(card);
+            });
+        }
+
+        function handleAnswer(option, cardEl) {
+            if (!canClick) return;
+            canClick = false;
+
+            if (option.isCorrect) {
+                cardEl.classList.add('selected-correct');
+                score++;
+                scoreEl.textContent = String(score);
+                showFeedback(true, option.explanation);
+            } else {
+                cardEl.classList.add('selected-wrong');
+                showFeedback(false, option.explanation);
+            }
+        }
+
+        function showFeedback(isCorrect, htmlText) {
+            feedbackArea.classList.remove('hidden');
+            feedbackText.innerHTML = htmlText;
+
+            if (isCorrect) {
+                feedbackIcon.className = 'w-8 h-8 rounded-full flex items-center justify-center text-white text-sm shrink-0 bg-emerald-500';
+                feedbackIcon.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';
+                feedbackTitle.textContent = 'Spot On!';
+                feedbackTitle.className = 'font-bold text-sm mb-1 text-emerald-700';
+            } else {
+                feedbackIcon.className = 'w-8 h-8 rounded-full flex items-center justify-center text-white text-sm shrink-0 bg-red-500';
+                feedbackIcon.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+                feedbackTitle.textContent = 'Not Quite...';
+                feedbackTitle.className = 'font-bold text-sm mb-1 text-red-700';
+            }
+        }
+
+        function showResults() {
+            finalScoreEl.textContent = String(score);
+            finalTotalEl.textContent = String(quizData.length);
+            if (score === quizData.length) {
+                finalMessageEl.textContent = 'Flawless command of narrative tenses and connectors! You are ready to craft an unforgettable folk tale twist.';
+            } else if (score >= 4) {
+                finalMessageEl.textContent = 'Strong work! Keep an eye on how Past Perfect and Past Continuous work together as you write your draft.';
+            } else {
+                finalMessageEl.textContent = 'Good practice! Review the Grammar in Action cards on the lesson page and give the challenge another spin.';
+            }
+            resultScreen.classList.remove('hidden');
+            resultScreen.classList.add('flex');
+        }
+
+        openQuizBtn.addEventListener('click', openQuiz);
+        closeQuizBtn.addEventListener('click', closeQuiz);
+        quizBackdrop.addEventListener('click', closeQuiz);
+        resetQuizBtn.addEventListener('click', resetQuiz);
+        doneQuizBtn.addEventListener('click', closeQuiz);
+
+        nextBtn.addEventListener('click', () => {
+            currentRoundIndex++;
+            if (currentRoundIndex < quizData.length) {
+                loadRound(currentRoundIndex);
+            } else {
+                showResults();
+            }
+        });
+
+        document.getElementById('print-btn').addEventListener('click', () => window.print());
+
+        // --- 6. INITIALIZE ---
+        totalRoundsEl.textContent = String(quizData.length);
+        selectTale(0);
+        loadDraftState();
+        updateChecklistProgress();
+    </script>
+</body>
+</html>
